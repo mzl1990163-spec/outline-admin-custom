@@ -1,0 +1,17 @@
+services:
+  outline-admin:
+    image: ghcr.io/mzl1990163-spec/outline-admin-custom:latest
+    container_name: outline-admin
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: file:/app/data/app.db
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in .env}
+      NODE_TLS_REJECT_UNAUTHORIZED: "0"
+      NEXT_TELEMETRY_DISABLED: "1"
+    volumes:
+      - outline-admin-data:/app/data
+
+volumes:
+  outline-admin-data:
